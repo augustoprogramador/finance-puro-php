@@ -1,20 +1,9 @@
 <?php
 
-require_once 'config/database.php';
+require_once '../src/Controllers/TransactionController.php';
 
-echo "Hello, World!<br/>";
-echo "<br/>";
-echo "These are your transactions!<br/>";
-
-$conn = new Conexao();
-$db = $conn->conectar();
-
-$query = $db->query("SELECT * FROM transactions");
-$transactions = $query->fetchAll(PDO::FETCH_ASSOC);
-
-echo '<pre>';
-print_r($transactions);
-echo '</pre>';
+$controller = new Transaction();
+$transactions = $controller->index();
 
 ?>
 
@@ -28,7 +17,7 @@ echo '</pre>';
 </head>
 
 <body>
-    <table>
+    <table border="1">
         <thead>
             <tr>
                 <th>Id</th>
@@ -41,11 +30,11 @@ echo '</pre>';
         <tbody>
             <?php foreach ($transactions as $transaction) : ?>
                 <tr>
-                    <td><?php $transaction->id ?></td>
-                    <td><?php $transaction->description ?></td>
-                    <td><?php $transaction->type ?></td>
-                    <td><?php $transaction->value ?></td>
-                    <td><?php $transaction->data ?></td>
+                    <td><?php $transaction['id'] ?></td>
+                    <td><?php $transaction['description'] ?></td>
+                    <td><?php $transaction['type'] ?></td>
+                    <td><?php $transaction['value'] ?></td>
+                    <td><?php $transaction['data'] ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
