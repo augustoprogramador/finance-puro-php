@@ -1,8 +1,8 @@
 <?php
 
-require_once '../src/Controllers/TransactionController.php';
+require_once 'src/Controllers/TransactionController.php';
 
-$controller = new Transaction();
+$controller = new TransactionController();
 $transactions = $controller->index();
 
 ?>

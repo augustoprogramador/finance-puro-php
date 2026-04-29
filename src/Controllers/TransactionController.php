@@ -1,26 +1,19 @@
 <?php
 
-require_once 'config/database.php';
+require_once '/../Repositories/TransactionRepository.php';
 
-class Transaction
+class TransactionController
 {
-    private $db;
-    private $id;
-    private $description;
-    private $type;
-    private $value;
-    private $date;
+    private $transactionRepository;
 
     public function __construct()
     {
-        $this->db = (new Conexao())->conectar();
+        $this->transactionRepository = new TransactionRepository();
     }
 
     public function index()
     {
-        $query = $this->db->query("SELECT * FROM transactions");
-        $transactions = $query->fetchAll(PDO::FETCH_ASSOC);
-
+        $transactions = $this->transactionRepository->getAll();
         return $transactions;
     }
 }
